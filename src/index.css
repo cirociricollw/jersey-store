@@ -1,0 +1,77 @@
+/* Global theme variables (light by default, supports dark mode) */
+:root {
+  --font-sans: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --bg: #f5f7fb;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --accent: #646cff;
+  --accent-2: #4f46e5;
+
+  color-scheme: light;
+  background-color: var(--bg);
+  color: var(--text);
+
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Links */
+a {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
+
+/* Page */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg) 0%, #eef2ff 100%);
+  color: var(--text);
+}
+
+h1 {
+  font-size: 2.4rem;
+  line-height: 1.05;
+  margin: 0;
+}
+
+/* Buttons: modern and accessible */
+button {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s;
+}
+button:hover { transform: translateY(-2px); }
+button:focus { outline: 3px solid rgba(99,102,241,0.12); outline-offset: 2px; }
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --text: #e6eef8;
+    --muted: #9aa4b2;
+    --card-bg: #0f172a;
+    --accent: #7c8cff;
+    --accent-2: #98a0ff;
+    color-scheme: dark;
+  }
+  body { background: linear-gradient(180deg, #071021 0%, #0a1323 100%); }
+}
